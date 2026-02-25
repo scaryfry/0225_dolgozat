@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Osztalyok_dolgozat"
+             x:Class="Osztalyok_dolgozat.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout>
+        <Button Text="Hozzáadás" Clicked="AddButton_Clicked"></Button>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"></ColumnDefinition>
+                <ColumnDefinition Width="1*"></ColumnDefinition>
+                <ColumnDefinition Width="1*"></ColumnDefinition>
+                <ColumnDefinition Width="1*"></ColumnDefinition>
+                <ColumnDefinition Width="1*"></ColumnDefinition>
+                <ColumnDefinition Width="1*"></ColumnDefinition>
+                 <ColumnDefinition Width="2"></ColumnDefinition>
+
+                </Grid.ColumnDefinitions>
+            <Label Grid.Column="0" Text="Id"></Label>
+            <Label Grid.Column="1" Text="Nev"></Label>
+            <Label Grid.Column="2" Text="Magassag"></Label>
+            <Label Grid.Column="3" Text="TestSuly"></Label>
+            <Label Grid.Column="4" Text="Osztály"></Label>
+            <Label Grid.Column="5" Text="Actions"></Label>
+
+            </Grid>
+        <CollectionView x:Name="StudentsView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="local:Student">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*"></ColumnDefinition>
+                                <ColumnDefinition Width="1*"></ColumnDefinition>
+                                <ColumnDefinition Width="1*"></ColumnDefinition>
+                                <ColumnDefinition Width="1*"></ColumnDefinition>
+                                <ColumnDefinition Width="1*"></ColumnDefinition>
+                                <ColumnDefinition Width="1*"></ColumnDefinition>
+                                <ColumnDefinition Width="0.5*"></ColumnDefinition>
+                                <ColumnDefinition Width="0.5*"></ColumnDefinition>
+
+
+                            </Grid.ColumnDefinitions>
+                            <Label x:Name="StudentId" Text="{Binding Id}" Grid.Column="0"></Label>
+                            <Label x:Name="StudentName" Text="{Binding Nev}" Grid.Column="1"></Label>
+                            <Label x:Name="StudentGender" Text="{Binding Nem}" Grid.Column="2"></Label>
+                            <Label x:Name="StudentHeight" Text="{Binding Magassag_cm}" Grid.Column="3"></Label>
+                            <Label x:Name="StudentWeight" Text="{Binding Testsuly_kg}" Grid.Column="4"></Label>
+                            <Label x:Name="StudentClass" Text="{Binding Osztaly}" Grid.Column="5"></Label>
+                            <Button x:Name="DeleteButton" Text="Törlés" Grid.Column="6" Clicked="DeleteButton_Clicked"></Button>
+                            <Button x:Name="EditButton" Text="Módosítás" Grid.Column="7" Clicked="EditButton_Clicked"></Button>
+
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+        </CollectionView>
+            <Button Text="Riport" Clicked="RiportButton_Clicked"></Button>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

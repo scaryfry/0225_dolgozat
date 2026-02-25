@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Osztalyok_dolgozat.Edit"
+             Title="Edit">
+    <VerticalStackLayout>
+        <Label Text="Nev"></Label>
+        <Entry x:Name="NameEntry"></Entry>
+        
+        <Label Text="Nem"></Label>
+        <Entry x:Name="GenderEntry"></Entry>
+
+        <Label Text="Magasság"></Label>
+        <Entry x:Name="HeightEntry"></Entry>
+
+        <Label Text="Testsúly"></Label>
+        <Entry x:Name="WeightEntry"></Entry>
+
+        <Label Text="Osztály"></Label>
+        <Entry x:Name="ClassEntry"></Entry>
+
+        <Button Text="Mentés" Clicked="Save_Clicked"></Button>
+    </VerticalStackLayout>
+</ContentPage>
